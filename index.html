@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Boda — José y Lilian</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --gold-grad: linear-gradient(135deg, #8f651d 0%, #d4af37 32%, #f4dc85 52%, #b8860b 78%, #7a5415 100%);
+      --gold-hero: linear-gradient(90deg, #7a5010 0%, #b9871c 18%, #e8c75a 34%, #9c6e14 50%, #e6c24f 68%, #b6841a 85%, #754c0e 100%);
+      --text-dark: #1d1d1b;
+      --text-soft: #333330;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: #f4f2ec;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text-dark);
+      background-color: #f4f2ec;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .gold-couple {
+      background: var(--gold-hero);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      filter: drop-shadow(0 1.5px 2px rgba(102, 66, 12, 0.25));
+    }
+
+    .gold-line {
+      height: 1.5px;
+      width: 78%;
+      max-width: 390px;
+      margin: 4px auto 0;
+      background: linear-gradient(90deg, transparent, #c9a227, #f1d980, #a67c2e, transparent);
+    }
+
+    .sep-h {
+      width: 96%;
+      max-width: 570px;
+      margin: 18px auto;
+      display: block;
+      height: auto;
+      pointer-events: none;
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      padding-left: 24px;
+      padding-right: 24px;
+      text-align: center;
+    }
+
+    /* 1. CABECERA */
+    .hero {
+      position: relative;
+      padding-top: 98px;
+      padding-bottom: 18px;
+    }
+
+    .corner-flores-sup-izq {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 36%;
+      max-width: 215px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .corner-filigrana-sup-der {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      max-width: 225px;
+      z-index: 1;
+      pointer-events: none;
+      object-fit: contain;
+      object-position: top right;
+    }
+
+    .hero-golondrinas {
+      position: absolute;
+      top: 12px;
+      left: 40%;
+      transform: translateX(-50%);
+      width: 34%;
+      max-width: 195px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.3rem, 12vw, 4.9rem);
+      line-height: 1.08;
+      font-weight: 400;
+      padding: 6px 10px 0;
+      filter: drop-shadow(0 1px 1px rgba(122, 84, 21, 0.25));
+    }
+
+    .audio-row {
+      margin: 14px auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .audio-arrow {
+      width: 82px;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .play-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #0d0d0d;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.08);
+      background: #2b2416;
+    }
+
+    .play-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .wave span {
+      display: block;
+      width: 2px;
+      border-radius: 2px;
+      background: #111111;
+      height: var(--h, 10px);
+      transition: height 0.2s ease;
+    }
+
+    .wave.playing span {
+      animation: eq 0.9s ease-in-out infinite alternate;
+      animation-delay: var(--d, 0s);
+    }
+
+    @keyframes eq {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1.15); }
+    }
+
+    .quote-top {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 4.1vw, 1.48rem);
+      line-height: 1.32;
+      color: var(--text-soft);
+      max-width: 470px;
+      margin: 0 auto 14px;
+    }
+
+    .couple-names {
+      position: relative;
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3.2rem, 11.4vw, 4.85rem);
+      line-height: 1.1;
+      margin: 8px 0 12px;
+      z-index: 3;
+    }
+
+    .couple-names .amp {
+      font-size: 0.48em;
+      vertical-align: middle;
+      margin: 0 6px;
+      background: linear-gradient(180deg, #9c6e14 0%, #d4af37 50%, #7d5210 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .parents-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3.9vw, 1.42rem);
+      line-height: 1.3;
+      color: var(--text-soft);
+      max-width: 440px;
+      margin: 0 auto 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .side-foliage-left {
+      position: absolute;
+      left: 0;
+      top: 290px;
+      width: 24%;
+      max-width: 145px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .side-foliage-right {
+      position: absolute;
+      right: 0;
+      top: 470px;
+      width: 27%;
+      max-width: 165px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 2. MARCOS DE PADRES */
+    .parents-section {
+      position: relative;
+      z-index: 3;
+      padding-top: 4px;
+      padding-bottom: 18px;
+    }
+
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      max-width: 576px;
+      margin: 0 auto;
+    }
+
+    .parent-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.6;
+      background-image: url('assets/marco-padres.png');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 22px;
+    }
+
+    .parent-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.18rem, 3.6vw, 1.54rem);
+      line-height: 1.1;
+      color: #161614;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .parent-amp {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.02rem, 3vw, 1.24rem);
+      line-height: 0.95;
+      margin: 2px 0;
+      color: #161614;
+    }
+
+    .sep-v {
+      width: 20px;
+      height: 155px;
+      object-fit: fill;
+      display: block;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    /* 3. PADRINOS DE RELIGIÓN */
+    .padrinos-section {
+      position: relative;
+      padding-top: 12px;
+      padding-bottom: 8px;
+      z-index: 3;
+    }
+
+    .lilies-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 27%;
+      max-width: 160px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .padrinos-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      min-height: 185px;
+      margin: 0 auto 14px;
+      padding: 46px 18px 44px;
+      background-image: url('assets/adorno-padrinos.png');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .padrinos-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.15rem, 7vw, 2.75rem);
+      line-height: 1.2;
+      font-weight: 400;
+      padding: 4px 12px 0;
+      margin: 0;
+    }
+
+    .padrinos-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1e1e1c;
+      margin: 4px 0 0;
+    }
+
+    .padrinos-names {
+      position: relative;
+      z-index: 2;
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.75rem, 6vw, 2.3rem);
+      line-height: 1.02;
+      color: #111110;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .padrinos-names .amp {
+      display: block;
+      text-align: center;
+      width: 100%;
+      font-size: 0.62em;
+      line-height: 0.55;
+      margin: -2px 0 3px;
+      transform: translateY(-3px);
+    }
+
+    /* 4. MENSAJE */
+    .message-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.12rem, 4vw, 1.44rem);
+      line-height: 1.32;
+      color: var(--text-soft);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* 5. FECHA Y CONTADOR */
+    .date-countdown-section {
+      position: relative;
+      padding-top: 12px;
+      padding-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .date-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.08rem, 3.8vw, 1.35rem);
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .date-gold {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 7vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .filigrana-media-der {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 30%;
+      max-width: 175px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .filigrana-media-izq {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30%;
+      max-width: 175px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .golondrinas-mid-left {
+      position: absolute;
+      top: 86px;
+      left: 18px;
+      width: 22%;
+      max-width: 120px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .golondrinas-mid-right {
+      position: absolute;
+      bottom: 54px;
+      right: 18px;
+      width: 22%;
+      max-width: 120px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .countdown-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .corona-img {
+      width: 72%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    .countdown-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 6px 0;
+      padding: 4px 6px;
+    }
+
+    .faltan-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 6vw, 2.3rem);
+      padding-right: 4px;
+      white-space: nowrap;
+    }
+
+    .cd-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3.6vw, 22px);
+    }
+
+    .cd-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 46px;
+    }
+
+    .cd-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 4.4vw, 1.65rem);
+      line-height: 1.1;
+      color: #141414;
+    }
+
+    .cd-unit {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #2f2f2c;
+      margin-top: 2px;
+    }
+
+    /* 6. CEREMONIA Y RECEPCIÓN */
+    .events-zone {
+      position: relative;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .events-foliage-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26%;
+      max-width: 155px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ceremony-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 112px 1fr 112px;
+      align-items: center;
+      justify-items: center;
+      gap: 12px;
+      max-width: 552px;
+      margin: 0 auto;
+    }
+
+    .ceremony-info {
+      text-align: center;
+      width: 100%;
+    }
+
+    .small-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.98rem, 3.3vw, 1.15rem);
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-gold-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 8.2vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 2px 0 8px;
+      padding-top: 2px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #161614;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.95rem, 3.4vw, 1.18rem);
+      font-weight: 400;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .map-link span {
+      border-bottom: 1.2px solid #2b2b28;
+      padding-bottom: 1px;
+    }
+
+    .map-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.78;
+    }
+
+    .link-arrow {
+      width: 58px;
+      height: auto;
+      display: block;
+    }
+
+    .misa-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      margin-top: 4px;
+      color: var(--text-dark);
+    }
+
+    .church-icon {
+      width: 112px;
+      height: auto;
+      display: block;
+    }
+
+    .reception-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 164px 1fr;
+      align-items: center;
+      justify-items: center;
+      gap: 22px;
+      width: calc(100% - 76px);
+      max-width: 528px;
+      margin: 0 auto;
+      padding-left: 24px;
+      transform: translateX(52px);
+    }
+
+    .house-icon {
+      width: 154px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      transform: translateX(14px);
+    }
+
+    .reception-info {
+      text-align: center;
+      width: 100%;
+    }
+
+    .reception-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 3.1vw, 1.08rem);
+      line-height: 1.25;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .reception-place {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.92rem, 3vw, 1.05rem);
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    /* 7. NOVIOS */
+    .couple-photo-section {
+      padding: 20px 36px 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .novios-frame {
+      width: 100%;
+      max-width: 528px;
+      margin: 0 auto;
+      border: 1.5px solid rgba(184, 134, 11, 0.45);
+      padding: 4px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .novios-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: center center;
+    }
+
+    /* 8. CIERRE */
+    .closing {
+      position: relative;
+      padding: 36px 36px 76px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .closing-text {
+      position: relative;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 4vw, 1.48rem);
+      line-height: 1.32;
+      color: #151513;
+      max-width: 420px;
+      margin: 0 auto 18px;
+      text-align: center;
+    }
+
+    .closing-date {
+      position: relative;
+      z-index: 2;
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.65rem, 5.6vw, 2.2rem);
+      color: #111110;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid #c9a227;
+    }
+
+    .filigrana-inf-izq {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 44%;
+      max-width: 260px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .esquina-flores-inf-der {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 36%;
+      max-width: 215px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding-top: 84px;
+      }
+
+      .parents-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        gap: 8px;
+      }
+
+      .parent-name {
+        font-size: clamp(1.22rem, 5vw, 1.58rem);
+      }
+
+      .sep-v {
+        width: 155px;
+        height: 20px;
+        margin: -2px auto;
+      }
+
+      .ceremony-row,
+      .reception-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        width: 100%;
+        margin: 0 auto;
+        padding-left: 0;
+        padding-right: 0;
+        transform: none;
+      }
+
+      .house-icon {
+        width: 124px;
+        margin-left: 0;
+        transform: none;
+      }
+
+      .church-icon {
+        width: 96px;
+      }
+
+      .countdown-bar {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .couple-photo-section {
+        padding: 16px 24px 14px;
+      }
+
+      .closing {
+        padding: 28px 24px 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+
+    <section class="hero">
+      <img src="assets/esquina-flores-sup-izq.png" alt="" class="corner-flores-sup-izq parallax-soft" />
+      <img src="assets/filigrana-sup-der.png" alt="" class="corner-filigrana-sup-der" />
+      <img src="assets/golondrinas.png" alt="" class="hero-golondrinas reveal-up" />
+
+      <div class="reveal-up">
+        <h1 class="main-title gold-text">Nuestra Boda</h1>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="audio-row reveal-up">
+        <img src="assets/flecha-dorada.png" alt="" class="audio-arrow" />
+        <button id="playBtn" class="play-btn" aria-label="Reproducir o pausar música">
+          <svg id="playIcon" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+        <div id="wave" class="wave" aria-label="Onda de audio">
+          <span style="--h:6px; --d:0.0s"></span>
+          <span style="--h:11px; --d:0.1s"></span>
+          <span style="--h:16px; --d:0.2s"></span>
+          <span style="--h:9px; --d:0.3s"></span>
+          <span style="--h:18px; --d:0.15s"></span>
+          <span style="--h:13px; --d:0.25s"></span>
+          <span style="--h:7px; --d:0.05s"></span>
+          <span style="--h:15px; --d:0.35s"></span>
+          <span style="--h:21px; --d:0.12s"></span>
+          <span style="--h:12px; --d:0.28s"></span>
+          <span style="--h:8px; --d:0.08s"></span>
+          <span style="--h:19px; --d:0.22s"></span>
+          <span style="--h:14px; --d:0.18s"></span>
+          <span style="--h:10px; --d:0.32s"></span>
+          <span style="--h:17px; --d:0.14s"></span>
+          <span style="--h:9px; --d:0.26s"></span>
+          <span style="--h:13px; --d:0.04s"></span>
+          <span style="--h:6px; --d:0.38s"></span>
+        </div>
+        <audio id="bgMusic" src="assets/musica.mp3" preload="metadata" loop></audio>
+      </div>
+
+      <p class="quote-top reveal-up">
+        Dios juntó nuestras manos y nos señaló el camino, nosotros uniremos nuestras vidas y las recorreremos con amor y fé
+      </p>
+
+      <h2 class="couple-names gold-couple reveal-up">
+        José <span class="amp">y</span> Lilian
+      </h2>
+
+      <p class="parents-intro reveal-up">
+        Motivados por el amor que nos tenemos y con la bendición de nuestros padres:
+      </p>
+
+      <img src="assets/follaje-lateral-izq.png" alt="" class="side-foliage-left parallax-soft" />
+      <img src="assets/follaje-lateral-der.png" alt="" class="side-foliage-right parallax-soft" />
+    </section>
+
+    <section class="parents-section">
+      <div class="parents-grid reveal-up">
+        <div class="parent-frame">
+          <div class="parent-name">José Villarroel R.</div>
+          <div class="parent-amp">y</div>
+          <div class="parent-name">Jenny Montaño A.</div>
+        </div>
+
+        <img src="assets/separador-vertical.png" alt="" class="sep-v" />
+
+        <div class="parent-frame">
+          <div class="parent-name">Teodoro Cahuasa S.</div>
+          <div class="parent-amp">y</div>
+          <div class="parent-name">Tomasa Mérida V.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="padrinos-section">
+      <img src="assets/lirios-izq.png" alt="" class="lilies-left parallax-soft" />
+
+      <div class="padrinos-box reveal-up">
+        <div class="padrinos-title gold-text">Padrinos</div>
+        <div class="padrinos-sub">DE RELIGIÓN</div>
+      </div>
+
+      <div class="padrinos-names reveal-up">
+        <span>Henry Rivera C.</span>
+        <span class="amp">y</span>
+        <span>Cristina Velasquez C.</span>
+      </div>
+    </section>
+
+    <img src="assets/separador-horizontal.png" alt="" class="sep-h reveal-up" />
+
+    <section class="reveal-up">
+      <p class="message-text">
+        Con la fé puesta en Dios y el amor como fundamento, unimos nuestras vidas en matrimonio y deseamos compartir este momento rodeados de las personas que apreciamos
+      </p>
+    </section>
+
+    <img src="assets/separador-horizontal.png" alt="" class="sep-h reveal-up" />
+
+    <section class="date-countdown-section">
+      <img src="assets/filigrana-media-der.png" alt="" class="filigrana-media-der parallax-soft" />
+      <img src="assets/filigrana-media-izq.png" alt="" class="filigrana-media-izq parallax-soft" />
+      <img src="assets/golondrinas.png" alt="" class="golondrinas-mid-left parallax-soft" />
+      <img src="assets/golondrinas.png" alt="" class="golondrinas-mid-right parallax-soft" />
+
+      <div class="reveal-up">
+        <p class="date-label">Se efectuará el día</p>
+        <div class="date-gold gold-text">2 de Enero de 2027</div>
+      </div>
+
+      <div class="countdown-wrap reveal-up">
+        <img src="assets/corona-contador-sup.png" alt="" class="corona-img expand-img" />
+
+        <div class="countdown-bar">
+          <div class="faltan-label gold-text">Faltan:</div>
+          <div class="cd-grid">
+            <div class="cd-item">
+              <span id="cd-days" class="cd-num">00</span>
+              <span class="cd-unit">DÍAS</span>
+            </div>
+            <div class="cd-item">
+              <span id="cd-hours" class="cd-num">00</span>
+              <span class="cd-unit">HORAS</span>
+            </div>
+            <div class="cd-item">
+              <span id="cd-mins" class="cd-num">00</span>
+              <span class="cd-unit">MINUTOS</span>
+            </div>
+            <div class="cd-item">
+              <span id="cd-secs" class="cd-num">00</span>
+              <span class="cd-unit">SEGUNDOS</span>
+            </div>
+          </div>
+        </div>
+
+        <img src="assets/corona-contador-inf.png" alt="" class="corona-img expand-img" />
+      </div>
+    </section>
+
+    <img src="assets/separador-horizontal.png" alt="" class="sep-h reveal-up" />
+
+    <div class="events-zone">
+      <img src="assets/follaje-lateral-izq.png" alt="" class="events-foliage-left parallax-soft" />
+
+      <section>
+        <div class="ceremony-row reveal-up">
+          <span aria-hidden="true"></span>
+          <div class="ceremony-info">
+            <p class="small-italic">Lugar donde se realizará la</p>
+            <h3 class="section-gold-title gold-text">Ceremonia</h3>
+            <a class="map-link" href="https://www.google.com/maps/place/Templo+Don+Bosco/@-17.431995,-66.1582491,17z/data=!4m16!1m8!3m7!1s0x93e373cda87724b1:0xa8b8c5c6eff29c00!2sHR9V%2B9Q8+Templo+Don+Bosco,+Senora+De+Los+Milagros,+Cochabamba!3b1!8m2!3d-17.4320393!4d-66.155748!16s%2Fg%2F11c3p2j512!3m6!1s0x93e373cd07fa6c4d:0x41ec358c8ecade91!8m2!3d-17.4321473!4d-66.1556979!15sCht0ZW1wbG8gZG9uIGJvc2NvIGNvY2hhYmFtYmFaHSIbdGVtcGxvIGRvbiBib3NjbyBjb2NoYWJhbWJhkgEPY2F0aG9saWNfY2h1cmNomgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ4d1JXSXpiRkZPVkVaS1dsVktibEo2U214V2FrMHdaV3hXUzFwVlJSQULgAQD6AQQIABAv!16s%2Fg%2F11fxxy0q0z?entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+              <img src="assets/flecha-dorada.png" alt="" class="link-arrow" />
+              <span>Templo Don Bosco</span>
+            </a>
+            <p class="misa-time">Misa 3:30 p.m.</p>
+          </div>
+          <img src="assets/icono-iglesia.png" alt="Iglesia" class="church-icon" />
+        </div>
+      </section>
+
+      <img src="assets/separador-horizontal.png" alt="" class="sep-h reveal-up" />
+
+      <section>
+        <div class="reception-row reveal-up">
+          <img src="assets/icono-casa.png" alt="Recepción" class="house-icon" />
+          <div class="reception-info">
+            <h3 class="section-gold-title gold-text">Recepción</h3>
+            <p class="reception-desc">
+              Después de la ceremonia agradecemos su presencia en nuestro domicilio particular
+            </p>
+            <p class="reception-place">
+              Villa Olímpica (detrás del Velódromo)
+            </p>
+            <a class="map-link" href="https://www.google.com/maps/place/17%C2%B027'37.1%22S+66%C2%B008'08.4%22W/@-17.4602686,-66.1357027,67m/data=!3m1!1e3!4m4!3m3!8m2!3d-17.4603056!4d-66.1356667?hl=es&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+              <img src="assets/flecha-dorada.png" alt="" class="link-arrow" />
+              <span>Dirección</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <img src="assets/separador-horizontal.png" alt="" class="sep-h reveal-up" />
+
+    <section class="couple-photo-section">
+      <div class="novios-frame reveal-up">
+        <img src="assets/novios.png" alt="José y Lilian" class="novios-img expand-img" />
+      </div>
+    </section>
+
+    <footer class="closing">
+      <img src="assets/filigrana-inf-izq.png" alt="" class="filigrana-inf-izq" />
+      <img src="assets/esquina-flores-inf-der.png" alt="" class="esquina-flores-inf-der" />
+
+      <p class="closing-text reveal-up">
+        Será un honor contar con su presencia...<br />Los esperamos!!!
+      </p>
+      <div class="closing-date reveal-up">
+        Cochabamba, Enero de 2027
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const audio = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const wave = document.getElementById('wave');
+
+    function updateAudioUI(isPlaying) {
+      if (isPlaying) {
+        wave.classList.add('playing');
+        playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+      } else {
+        wave.classList.remove('playing');
+        playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play().then(() => updateAudioUI(true)).catch(() => {});
+      } else {
+        audio.pause();
+        updateAudioUI(false);
+      }
+    }
+
+    playBtn.addEventListener('click', toggleAudio);
+    wave.addEventListener('click', toggleAudio);
+    audio.addEventListener('ended', () => updateAudioUI(false));
+
+    const targetDate = new Date('2027-01-02T15:30:00-04:00').getTime();
+    const elDays = document.getElementById('cd-days');
+    const elHours = document.getElementById('cd-hours');
+    const elMins = document.getElementById('cd-mins');
+    const elSecs = document.getElementById('cd-secs');
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+      const mins = Math.floor(diff / (1000 * 60));
+      diff -= mins * (1000 * 60);
+      const secs = Math.floor(diff / 1000);
+
+      elDays.textContent = pad(days);
+      elHours.textContent = pad(hours);
+      elMins.textContent = pad(mins);
+      elSecs.textContent = pad(secs);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray('.reveal-up').forEach((el) => {
+        gsap.from(el, {
+          y: 24,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+
+      gsap.utils.toArray('.expand-img').forEach((img) => {
+        gsap.fromTo(
+          img,
+          { scale: 0.94 },
+          {
+            scale: 1.04,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img,
+              start: 'top 92%',
+              end: 'bottom 15%',
+              scrub: 0.8
+            }
+          }
+        );
+      });
+
+      gsap.utils.toArray('.parallax-soft').forEach((el, i) => {
+        gsap.to(el, {
+          y: i % 2 === 0 ? -18 : 18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.9
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
